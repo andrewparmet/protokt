@@ -74,4 +74,26 @@ class CollectionsTest {
         assertEquals(expected.hashCode(), entry.hashCode())
         assertEquals(expected.toString(), entry.toString())
     }
+
+    @Test
+    fun defaultListBuilderResultDoesNotChangeWhenTheBuilderIsReused() {
+        val builder = DefaultCollectionFactory.listBuilder<Int>()
+        builder.add(1)
+        val first = builder.build()
+
+        builder.add(2)
+
+        assertEquals(listOf(1), first)
+    }
+
+    @Test
+    fun defaultMapBuilderResultDoesNotChangeWhenTheBuilderIsReused() {
+        val builder = DefaultCollectionFactory.mapBuilder<Int, String>()
+        builder.put(1, "one")
+        val first = builder.build()
+
+        builder.put(2, "two")
+
+        assertEquals(mapOf(1 to "one"), first)
+    }
 }
